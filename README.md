@@ -1,8 +1,10 @@
 # Zeyn Commerce-OS
 
-A modular e-commerce platform for **inventory management** and **order orchestration**. Transactions are handled by a third-party provider.
+A modular e-commerce platform for **inventory management** and **order orchestration**. Transactions handled by third-party payment providers.
 
 > Early development — core commerce domains and provider-hosted payments are implemented; see the roadmap for what comes next.
+## Requirements
+https://roadmap.sh/projects/ecommerce-api
 
 ## Domains
 
