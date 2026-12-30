@@ -6,12 +6,12 @@ A modular e-commerce platform for **inventory management** and **order orchestra
 
 ## Domains
 
-- **Orders** - lifecycle, line items, pricing snapshots, state transitions.
+- **Identity** - accounts, authentication, and roles.
+- **Catalog** - products, variants, pricing. Public read-only routes plus admin CRUD.
 - **Cart** - pre-checkout intent: mutable line items, live pricing, conversion to an order.
+- **Orders** - lifecycle, line items, pricing snapshots, state transitions.
 - **Inventory** - stock levels, reservations, releases, availability.
 - **Transactions** - payment sessions and webhooks via a third-party provider.
-- **Catalog** - products, variants, pricing. Public read-only routes plus admin CRUD.
-- **Identity** - accounts, authentication, and roles.
 
 ## Stack
 
@@ -26,6 +26,20 @@ uv run fastapi dev app/main.py
 ```
 
 Docs at `http://127.0.0.1:8000/docs`.
+
+## API Overview
+
+| Area | Endpoints | Auth |
+| --- | --- | --- |
+| Auth | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/auth/me` | Public (`/me` requires bearer) |
+| Catalog (public) | `GET /api/v1/catalog/products`, `GET /api/v1/catalog/product/{slug}`, `GET /api/v1/catalog/variant/{sku}`, `GET /api/v1/catalog/variant/{sku}/availability` | Public |
+| Catalog admin | `POST/GET /api/v1/admin/catalog/catalogs`, `GET /api/v1/admin/catalog/catalogs/{catalog_id}`, `POST/GET /api/v1/admin/catalog/products`, `GET/PATCH/DELETE /api/v1/admin/catalog/products/{product_id}`, `PATCH /api/v1/admin/catalog/products/{product_id}/publish`, `PATCH /api/v1/admin/catalog/products/{product_id}/archive`, `POST /api/v1/admin/catalog/products/{product_id}/variants`, `PATCH/DELETE /api/v1/admin/catalog/products/{product_id}/variants/{variant_id}` | Admin |
+| Cart | `GET /api/v1/cart`, `POST /api/v1/cart/items`, `PATCH/DELETE /api/v1/cart/items/{item_id}` | User |
+| Orders | `POST /api/v1/orders/checkout`, `GET /api/v1/orders`, `GET /api/v1/orders/{order_id}`, `POST /api/v1/orders/{order_id}/cancel` | User |
+| Payments | `POST /api/v1/orders/{order_id}/payment-session` | User |
+| Order admin | `GET /api/v1/admin/orders`, `GET /api/v1/admin/orders/{order_id}`, `POST /api/v1/admin/orders/{order_id}/transition` | Admin |
+| Inventory admin | `GET /api/v1/admin/inventory`, `GET/PATCH/POST /api/v1/admin/inventory/{variant_id}` | Admin |
+| Payment webhooks | `POST /api/v1/webhooks/payments/{provider_name}` | Provider signature |
 
 ## Layout
 
@@ -91,36 +105,27 @@ Payment settings are optional so the app boots without provider credentials. The
 
 ## Roadmap
 
-- [x] Scaffold and CI
-- [x] Database session and Alembic baseline
-- [x] JWT authentication
-- [x] Catalog models and public routes
-- [x] Catalog admin endpoints
-- [x] Cart phase one
-  - [x] `carts` and `cart_items` models + migration
-  - [x] Cart routes: read, add, update, remove
-  - [x] Live pricing and totals
-  - [x] Single-catalog binding
-  - [x] Cart happy-path tests
-- [x] Orders and checkout (convert cart to order)
-- [x] Order state machine, ordering, and cancel
-- [x] Admin order list, detail, and transition
-- [x] Inventory stock levels
-- [x] Inventory reservations
-  - [x] `inventory` model + migration with open-order backfill
-  - [x] Admin list, detail, set, and adjust routes
-  - [x] Advisory cart availability check
-  - [x] Checkout reservation; cancel release; fulfill consume
-  - [x] Admin inventory and integration tests
-  - [x] [Public availability read](docs/public-availability-todo.md) (phase 2)
-- [x] Provider integration and webhooks
-  - [x] Payment provider abstraction (Stripe + fake)
-  - [x] Hosted checkout sessions
-  - [x] Signed webhook handling
-  - [x] Payment lifecycle (confirm, fail, expire)
-  - [x] Paid-to-fulfil gate and cancel guards
+- [x] Scaffold, database baseline, and CI
+- [x] JWT authentication and roles
+- [x] Catalog public and admin APIs
+- [x] Cart
+- [x] Orders, checkout, lifecycle, and admin transitions
+- [x] Inventory stock levels, reservations, and availability
+- [x] Payment provider integration, hosted checkout, and signed webhooks
 - [ ] Refunds and automatic payment reconciliation
 - [ ] Multi-currency pricing and conversion
+
+## Continuous Improvements
+
+See [`docs/continuous-improvements-todo.md`](docs/continuous-improvements-todo.md) for the full backlog.
+
+- [ ] Auth and security hardening
+- [ ] Payment reliability
+- [ ] Observability and operations
+- [ ] Orders and inventory lifecycle
+- [ ] Commerce features
+- [ ] Cart and catalog edge cases
+- [ ] Scale and quality
 
 ## License
 
