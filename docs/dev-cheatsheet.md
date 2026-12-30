@@ -1,6 +1,6 @@
 # Developer Cheatsheet
 
-Daily commands, workflows, and concepts for Commerce-OS. Commands assume the repo root and `uv`.
+Daily commands, workflows, and concepts for Zeyn Commerce-OS. Commands assume the repo root and `uv`.
 
 ---
 

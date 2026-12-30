@@ -2,7 +2,7 @@
 services:
   postgres:
     image: postgres:16
-    container_name: commerce-os-postgres
+    container_name: zeyn-commerce-os-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -21,7 +21,7 @@ services:
 
   redis:
     image: redis:7
-    container_name: commerce-os-redis
+    container_name: zeyn-commerce-os-redis
     restart: unless-stopped
     command:
       - redis-server

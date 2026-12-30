@@ -1,4 +1,4 @@
-# Commerce-OS
+# Zeyn Commerce-OS
 
 A modular e-commerce platform for **inventory management** and **order orchestration**. Transactions are handled by a third-party provider.
 

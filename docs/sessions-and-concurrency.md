@@ -1,6 +1,6 @@
 # Sessions and Concurrency
 
-How Commerce-OS uses SQLAlchemy sessions, where transaction boundaries live, and which concurrency problems the current design does and does not handle.
+How Zeyn Commerce-OS uses SQLAlchemy sessions, where transaction boundaries live, and which concurrency problems the current design does and does not handle.
 
 Scope: current code (`app/configs/db_connection.py`, repositories, services, cart phase one, inventory, orders, and payments). Payment-specific boundaries are also mapped in [`payments-overview.md`](payments-overview.md). The goal is a mental model, not an exhaustive SQLAlchemy manual.
 
