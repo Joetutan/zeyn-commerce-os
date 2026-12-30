@@ -218,7 +218,6 @@ foundational, catalog scoping makes price meaningful, then search/filter/sort.
 
 ### Phase 0: scaffolding
 
-Detailed breakdown in [`catalog-search-phase0-todo.md`](catalog-search-phase0-todo.md)
 (minor phases 0.1–0.3, with code and acceptance per step).
 
 Summary: add `ProductSort` in `app/models/catalog_model.py` and replace the
@@ -232,7 +231,6 @@ stays at 16 tests.
 
 ### Phase 1: brand field (required)
 
-Detailed breakdown in [`catalog-search-phase1-todo.md`](catalog-search-phase1-todo.md)
 (minor phases 1.1–1.4, with code, tests, and acceptance per step).
 
 - [x] Add `Product.brand` (`String(255)`, `NOT NULL`) to the model.
@@ -256,7 +254,6 @@ product response includes `brand`.
 
 ### Phase 2: catalog scoping
 
-Detailed breakdown in [`catalog-search-phase2-todo.md`](catalog-search-phase2-todo.md)
 (minor phases 2.1–2.3, with code, tests, and acceptance per step).
 
 - [x] Add the `catalog_id` query param (`UUID`) to the route and thread it
@@ -272,7 +269,6 @@ Acceptance: price filters in later phases can be reasoned about per currency.
 
 ### Phase 3: search
 
-Detailed breakdown in [`catalog-search-phase3-todo.md`](catalog-search-phase3-todo.md)
 (minor phases 3.1–3.3, with code, tests, and acceptance per step).
 
 - [x] Add the `key_word` query param (`max_length=200`) to the route and
@@ -290,7 +286,6 @@ Detailed breakdown in [`catalog-search-phase3-todo.md`](catalog-search-phase3-to
 
 ### Phase 4: brand filter
 
-Detailed breakdown in [`catalog-search-phase4-todo.md`](catalog-search-phase4-todo.md)
 (minor phases 4.1–4.3, with code, tests, and acceptance per step).
 
 - [x] Add the `brand` query param (`max_length=255`) to the route and thread it
@@ -303,7 +298,6 @@ Detailed breakdown in [`catalog-search-phase4-todo.md`](catalog-search-phase4-to
 
 ### Phase 5: price filter
 
-Detailed breakdown in [`catalog-search-phase5-todo.md`](catalog-search-phase5-todo.md)
 (minor phases 5.1–5.3, with code, tests, and acceptance per step).
 
 - [x] Add the `min_price` and `max_price` query params (`Decimal >= 0`) to the
@@ -318,7 +312,6 @@ Detailed breakdown in [`catalog-search-phase5-todo.md`](catalog-search-phase5-to
 
 ### Phase 6: availability filter
 
-Detailed breakdown in [`catalog-search-phase6-todo.md`](catalog-search-phase6-todo.md)
 (minor phases 6.1–6.3, with code, tests, and acceptance per step).
 
 - [x] Add the `available` query param (`bool`) to the route and thread it
@@ -333,7 +326,6 @@ Detailed breakdown in [`catalog-search-phase6-todo.md`](catalog-search-phase6-to
 
 ### Phase 7: sorting
 
-Detailed breakdown in [`catalog-search-phase7-todo.md`](catalog-search-phase7-todo.md)
 (minor phases 7.1–7.3, with code, tests, and acceptance per step).
 
 - [x] Add the `sort` query param (`ProductSort`, default `name`) to the route and

@@ -12,7 +12,7 @@ from app.api.routes.order_routes import router as order_router
 from app.api.routes.payment_routes import router as payment_router
 from app.api.routes.payment_webhook_routes import router as payment_webhook_router
 
-app = FastAPI(title="Commerce-OS e-commerce platform", version="0.1.0")
+app = FastAPI(title="Zeyn Commerce-OS e-commerce platform", version="0.1.0")
 
 app.include_router(auth_router)
 app.include_router(catalog_router)
